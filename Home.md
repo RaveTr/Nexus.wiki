@@ -2,7 +2,7 @@
 Welcome to the Nexus wiki! This is the home page, which should get you primed in setting your project up to use Nexus API.
 
 ## Important
-Nexus API was developed with the specific goal of streamlining development on Multiloader in mind. While you could use it in other project setups (e.g. Architectury, Neo/Forge, Fabric) and gain some benefit from it (``PropertyWrapper`` classes, automated datagen, etc.), it would likely be more efficient to utilise the tools provided by those platforms instead.
+Nexus API was developed with the specific goal of streamlining development on Multiloader in mind. While you could use it in other project setups (e.g. Architectury, Neo/Forge, Fabric) and gain some benefit from it (``PropertyWrapper`` classes, automated datagen, etc.), it would likely be more plausible to utilise the tools provided by those platforms instead.
 
 ## Adding Nexus to your project
 <details open>
