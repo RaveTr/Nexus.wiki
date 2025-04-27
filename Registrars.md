@@ -4,7 +4,7 @@ In Nexus, registrars are essentially the object registration mechanism used to r
 Registrars are split into 3 main types: Standard, dynamic, and special.
 
 <details open>
-<summary><h1>Standard Registrars</h1></summary>
+<summary><h2>Standard Registrars</h2></summary>
 
 These are probably the ones you'd be most acquainted with as a developer. Standard registrars are defined as any <code>net.minecraft.core.Registry<T></code> type. In other words, they're mostly the registries you'd find in <code>net.minecraft.core.registries.BuiltInRegistries</code>. They hold hardcoded objects that aren't serialized for the most part and are only registered once on startup during the registry bootstrap phase.
 
@@ -77,7 +77,7 @@ This process is generally identical for the majority of use-cases when it comes 
 </details>
 
 <details open>
-<summary><h1>Dynamic Registrars</h1></summary>
+<summary><h2>Dynamic Registrars</h2></summary>
 
 Dynamic registrars are defined as any registry type that can be accessed via <code>net.minecraft.core.RegistryAccess</code> (with the exception of <code>net.minecraft.world.level.Level</code> and <code>net.minecraft.world.level.dimension.LevelStem</code>). They're mainly found within <code>net.minecraft.core.registries.Registries</code> as <code>ResourceKey</code> objects pertaining to their actual registry types. Such pertaining registries typically have CODECs for de/serializing the registered objects from/to their respective JSON files.
 
