@@ -2,17 +2,17 @@
 - [Getting Started (Setup)](https://github.com/RaveTr/Nexus/wiki#getting-started)
 
 # Core Concepts
-- [Registrars](https://github.com/RaveTr/Nexus/wiki#registrars)
-- [Networking](https://github.com/RaveTr/Nexus/wiki#networking)
-- [Property Wrappers](https://github.com/RaveTr/Nexus/wiki#property-wrappers)
+- [Registrars](https://github.com/RaveTr/Nexus/wiki/registrars)
+- [Networking](https://github.com/RaveTr/Nexus/wiki/networking)
+- [Property Wrappers](https://github.com/RaveTr/Nexus/wiki/property-wrappers)
 
 # Advanced
-- [Nexus Internals](https://github.com/RaveTr/Nexus/wiki#nexus-internals)
-- [Compatibility](https://github.com/RaveTr/Nexus/wiki#mod-compatibility)
-- [Backend Practices](https://github.com/RaveTr/Nexus/wiki#nexus-practices)
-- [Custom Implementations](https://github.com/RaveTr/Nexus/wiki#custom-concept-implementations)
+- [Nexus Internals](https://github.com/RaveTr/Nexus/wiki/nexus-internals)
+- [Compatibility](https://github.com/RaveTr/Nexus/wiki/mod-compatibility)
+- [Backend Practices](https://github.com/RaveTr/Nexus/wiki/nexus-practices)
+- [Custom Implementations](https://github.com/RaveTr/Nexus/wiki/custom-concept-implementations)
 
 # Misc.
-- [Contributing](https://github.com/RaveTr/Nexus/wiki#contributing)
-- [Cheat Sheet](https://github.com/RaveTr/Nexus/wiki#cheat-sheet)
-- [Basic Roadmap](https://github.com/RaveTr/Nexus/wiki#roadmap)
+- [Contributing](https://github.com/RaveTr/Nexus/wiki/contributing)
+- [Cheat Sheet](https://github.com/RaveTr/Nexus/wiki/cheat-sheet)
+- [Basic Roadmap](https://github.com/RaveTr/Nexus/wiki/roadmap)
