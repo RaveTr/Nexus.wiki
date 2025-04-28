@@ -123,7 +123,7 @@ Let's break this one down as well:
 - We define our actual shortcut utility registration methods using ``NexusServices.REGISTRAR.registerDatapackObject(...)``.
 - Finally, we define an ``ImmutableList`` wrapping around our collection for a nice and clean read-only view of our custom damage types.
 
-Dynamic object registration is more or less similar across most cases, though differentt datapackable objects have their own nuances depending on what you're working with (e.g. ``DimensionType``, ``Biome``, and ``LevelStem`` each differ in the actual objects you're meant to pass in to register them accordingly).
+Dynamic object registration is more or less similar across most cases, though different datapackable objects have their own nuances depending on what you're working with (e.g. ``DimensionType``, ``Biome``, and ``LevelStem`` each differ in the actual objects you're meant to pass in to register them accordingly).
 
 </details>
 
