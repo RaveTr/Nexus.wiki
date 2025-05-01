@@ -96,14 +96,14 @@ public class DamageTypeRegistrar {
             .getOwnerDamageType();
 
 
-    private static Supplier<ResourceKey<DamageType>> registerConfiguredFeature(ResourceLocation id, Supplier<DamageType> actualDamageTypeSup) {
+    private static Supplier<ResourceKey<DamageType>> registerDamageType(ResourceLocation id, Supplier<DamageType> actualDamageTypeSup) {
         Supplier<ResourceKey<DamageType>> damageTypeSup = NexusServices.REGISTRAR.registerDatapackObject(id, b -> actualDamageTypeSup, Registries.DAMAGE_TYPE);
         DAMAGE_TYPES.add(damageTypeSup);
         return damageTypeSup; // Nexus internally handles generating data for all serializable datapack objects. After registering your damage type here, for example, just run data and the file will automatically generate right where it needs to be
     }
 
     private static Supplier<ResourceKey<DamageType>> registerDamageType(String id, Supplier<DamageType> actualDamageTypeSup) {
-        return registerConfiguredFeature(NexusConstants.prefix(id), actualDamageTypeSup);
+        return registerDamageType(NexusConstants.prefix(id), actualDamageTypeSup);
     }
     
     public static ImmutableList<Supplier<ResourceKey<DamageType>>> getDamageTypes() { // Read-only view of our collection
