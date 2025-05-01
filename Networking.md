@@ -51,7 +51,7 @@ public class MyPacket { // Ensure that you properly segregate side-specific obje
 
 Nexus provides [robust packet context](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/network/PacketContext.java) that should fulfill most of your needs when writing C2S/S2C packets.
 
-# Sending packets
+# Sending Packets
 Sending packets from one side to another is straightforward:
 
 ```java
