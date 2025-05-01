@@ -6,7 +6,7 @@ Registrars are split into 3 main types: Standard, dynamic, and special.
 <details open>
 <summary><h2>Standard Registrars</h2></summary>
 
-These are probably the ones you'd be most acquainted with as a developer. Standard registrars are defined as any <code>net.minecraft.core.Registry<T></code> type. In other words, they're mostly the registries you'd find in <code>net.minecraft.core.registries.BuiltInRegistries</code>. They hold hardcoded objects that aren't serialized for the most part and are only registered once on startup during the registry bootstrap phase.
+These are probably the ones you'd be most acquainted with as a mod developer. Standard registrars are defined as any <code>net.minecraft.core.Registry<T></code> type. In other words, they're mostly the registries you'd find in <code>net.minecraft.core.registries.BuiltInRegistries</code>. They hold hardcoded objects that aren't serialized for the most part and are only registered once on startup during the registry bootstrap phase.
 
 You would typically use standard registrars to register normal objects like items or blocks. A typical example of registering your own custom block would look something like this:
 ```java
