@@ -79,7 +79,7 @@ This process is generally identical for the majority of use-cases when it comes 
 <details open>
 <summary><h2>Dynamic Registrars</h2></summary>
 
-Dynamic registrars are defined as any registry type that can be accessed via <code>net.minecraft.core.RegistryAccess</code> (with the exception of <code>net.minecraft.world.level.Level</code> and <code>net.minecraft.world.level.dimension.LevelStem</code>). They're mainly found within <code>net.minecraft.core.registries.Registries</code> as <code>ResourceKey</code> objects pertaining to their actual registry types. Such pertaining registries typically have CODECs for de/serializing the registered objects from/to their respective JSON files.
+Dynamic registrars are defined as any registry type that can be accessed via <code>net.minecraft.core.RegistryAccess</code> (with the exception of <code>net.minecraft.world.level.Level</code> and <code>net.minecraft.world.level.dimension.LevelStem</code>). They're mainly found within <code>net.minecraft.core.registries.Registries</code> as <code>ResourceKey</code> objects pertaining to their actual registry types. Such pertaining registries typically have Codecs for de/serializing the registered objects from/to their respective JSON files.
 
 For such types, object registration happens on a per-world basis within datapacks (inside of <code>data/{modid}/{registry_key}/</code>), as well as when the ``/datapack reload`` command runs in any given world, and is entirely data-driven via JSON files located within their respective datapack registry directory (e.g. <code>data/mymodid/worldgen/placed_features/my_placed_feature.json</code>). For convenience, though, you would usually define these as object entries within your own registrar class to be automatically data-generated via <code>net.minecraft.core.RegistrySetBuilder</code> and later accessed using <code>net.minecraft.world.level.ServerLevel#registryAccess()</code>. Nexus internally handles that automatically for your mod, as seen in the example below:
 
@@ -90,8 +90,7 @@ public class DamageTypeRegistrar {
 
     public static final Supplier<ResourceKey<DamageType>> EXAMPLE_DAMAGE_TYPE = DamageTypeWrapper.create(registerDamageType("example_damage_type", () -> new DamageType("example_damage_type", 0.1F)))
             .builder()
-            .withCopiedMsgId("example_damage_type")
-            .withLocalizedDeathMessageComponent(Component.literal("%1$s died due to this example damage type!"))
+            .withLocalizedDeathMessageComponent("%1$s died due to this example damage type!")
             .build()
             .getOwnerDamageType();
 
