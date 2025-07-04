@@ -4,6 +4,7 @@
 # Core Concepts
 - [Registrars](https://github.com/RaveTr/Nexus/wiki/registrars)
 - [Networking](https://github.com/RaveTr/Nexus/wiki/networking)
+- [Data Generation](https://github.com/RaveTr/Nexus/wiki/Data-Generation)
 - [Property Wrappers](https://github.com/RaveTr/Nexus/wiki/property-wrappers)
 
 # Advanced
