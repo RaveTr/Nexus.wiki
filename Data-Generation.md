@@ -9,7 +9,23 @@ Nexus actually has a [Data Generator service](https://github.com/RaveTr/Nexus/bl
 <details open>
 <summary><h2>Getting Started with Nexus Data Generation</h2></summary>
 
+### Configuring Nexus
+This is the primary driver for working with Nexus datagen in the first place. Allowing Nexus to generate data for your mod is about as easy as:
 
+```java
+@DatagenRegistrarEntry
+public class TestDatagenRegistrar {
+    // Default config, same as new ModDatagenConfig("example_mod", true, Map.of(), Set.of(), Set.of())
+    public static final ModDatagenConfig EXAMPLE_MOD_CONFIG = NexusServices.DATA_GENERATOR.registerConfigForMod(ModDatagenConfig.defaultConfig("example_mod_id"));
+}
+```
+
+Information regarding what each parameter passed in does is provided in ModDatagenConfig (as linked above), but the parameters are essentially, in summary:
+- Mod id 
+- Whether to generate data/run data providers at all for said mod id
+- [Duplicate data policies](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/datagen/DuplicateDataPolicy.java) mapped to provider types (how providers should handle duplicate data entries)
+- [Provider types](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/datagen/NexusProviderTypes.java) whose entries should be thoroughly validated for nullity (i.e. throw an exception if there are missing entries for said providers, more on that below)
+- Disabled provider types
 
 </details>
 < W.I.P >
