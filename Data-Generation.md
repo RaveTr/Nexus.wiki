@@ -13,7 +13,7 @@ Nexus actually has a [Data Generator service](https://github.com/RaveTr/Nexus/bl
 This is the primary driver for working with Nexus datagen in the first place. Allowing Nexus to generate data for your mod is about as easy as:
 
 ```java
-@DatagenRegistrarEntry
+@DatagenRegistrarEntry // You can also initialize your class via other means if you want to. Just make sure it's initialized at the correct time to allow for provider registration to pass without any issues
 public class TestDatagenRegistrar {
     // Default config, same as new ModDatagenConfig("example_mod", true, Map.of(), Set.of(), Set.of())
     public static final ModDatagenConfig EXAMPLE_MOD_CONFIG = NexusServices.DATA_GENERATOR.registerConfigForMod(ModDatagenConfig.defaultConfig("example_mod_id"));
