@@ -16,4 +16,4 @@
 # Misc.
 - [Contributing](https://github.com/RaveTr/Nexus/wiki/contributing)
 - [Cheat Sheet](https://github.com/RaveTr/Nexus/wiki/cheat-sheet)
-- [Update Roadmap](https://github.com/RaveTr/Nexus/wiki/roadmap)
+- [Update Roadmap](https://github.com/RaveTr/Nexus/wiki/Update-Roadmap)
