@@ -34,7 +34,7 @@ public class MyModBlocks {
 Let's break the snippet above down to understand its purpose more clearly:
 - We define our block registrar class and annotate it with ``@RegistrarEntry`` (more info on that [below]()).
 - We define 2 separate collections to store both our blocks and their respective block items. Note that the generic type here doesn't have to be a wildcard that extends the base classes, we're only doing this for convenience when defining our entries so that we can simply write something like ``Supplier<MyBlockType>`` instead of having to typecast every time we reference our block (assuming it isn't already the base ``net.minecraft.block.Block`` class).
-- We define our static ``Supplier<Block>`` entry using ``BlockPropertyWrapper.of(...)`` (See the [Property Wrappers]() page for more info).
+- We define our static ``Supplier<Block>`` entry using ``BlockPropertyWrapperTemplates`` (See the [Property Wrappers]() page for more info).
 - Below that, we define the actual shortcut utility methods responsible for registering our custom block using ``NexusServices.REGISTRAR.registerObject(...)``.
 - Finally, we define 2 getter methods that wrap our collection of registered blocks and block items in an ``ImmutableList`` so that other mods that interact with ours can have easy (read-only) access to our blocks and items directly instead of having to stream through the registrar to actually find them (assuming they want to iterate through all of our blocks/items instead of referencing any particular one of them).
 
