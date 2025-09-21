@@ -50,40 +50,26 @@ For such types, object registration happens on a per-world basis within datapack
 
 ```java
 @RegistrarEntry // Optional, you can use bootstrap methods or some other way to statically initialize this class
-public class DamageTypeRegistrar {
+public class MyModDamageTypes {
     private static final ObjectArrayList<Supplier<ResourceKey<DamageType>>> DAMAGE_TYPES = new ObjectArrayList<>();
 
-    public static final Supplier<ResourceKey<DamageType>> EXAMPLE_DAMAGE_TYPE = DamageTypeWrapper.create(registerDamageType("example_damage_type", () -> new DamageType("example_damage_type", 0.1F)))
-            .builder()
-            .withLocalizedDeathMessageComponent("%1$s died due to this example damage type!")
-            .build()
-            .getOwnerDamageType();
+    // To build on the comment from the previous snippet, there are many different methods with simpler parameter lists. Once again, this is simply a showcase of the more verbose uses of some of these template methods
+    public static final Supplier<ResourceKey<DamageType>> EXAMPLE_DAMAGE_TYPE = DamageTypePropertyWrapperTemplates.registerDamageTypeFromTemplate(NexusConstants.prefix("example_damage_type"), () -> ..., DamageTypePropertyWrapperTemplates.SOME_TEMPLATE, DAMAGE_TYPES);
 
-
-    private static Supplier<ResourceKey<DamageType>> registerDamageType(ResourceLocation id, Supplier<DamageType> actualDamageTypeSup) {
-        Supplier<ResourceKey<DamageType>> damageTypeSup = NexusServices.REGISTRAR.registerDatapackObject(id, b -> actualDamageTypeSup, Registries.DAMAGE_TYPE);
-        DAMAGE_TYPES.add(damageTypeSup);
-        return damageTypeSup; // Nexus internally handles generating data for all serializable datapack objects. After registering your damage type here, for example, just run data and the file will automatically generate right where it needs to be
-    }
-
-    private static Supplier<ResourceKey<DamageType>> registerDamageType(String id, Supplier<DamageType> actualDamageTypeSup) {
-        return registerDamageType(NexusConstants.prefix(id), actualDamageTypeSup);
-    }
-    
-    public static ImmutableList<Supplier<ResourceKey<DamageType>>> getDamageTypes() { // Read-only view of our collection
+    public static ImmutableList<Supplier<ResourceKey<DamageType>>> getDamageTypes() {
         return ImmutableList.copyOf(DAMAGE_TYPES);
     }
 
     // Can be in its own separate class
     public static DamageSource exampleDamageType(Level targetLevel) {
-        return new DamageSource(targetLevel.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypeRegistrar.EXAMPLE_DAMAGE_TYPE.get()), null, null);
+        return new DamageSource(targetLevel.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(MyModDamageTypes.EXAMPLE_DAMAGE_TYPE.get()), null, null);
     }
 }
 ```
 Let's break this one down as well:
 - We define our damage type registrar class and annotate it with ``@RegistrarEntry`` (more info on that [below]()).
 - We define our own collection of custom damage type resource keys for easy access later on if needed without needing to stream through using the ``REGISTRAR`` service once again.
-- We define our own damage type using ``DamageTypePropertyWrapper.create(...)`` (See the [Property Wrappers]() page for more info).
+- We define our own damage type using ``DamageTypePropertyWrapperTemplates`` (See the [Property Wrappers]() page for more info).
 - We define our actual shortcut utility registration methods using ``NexusServices.REGISTRAR.registerDatapackObject(...)``.
 - Finally, we define an ``ImmutableList`` wrapping around our collection for a nice and clean read-only view of our custom damage types.
 
