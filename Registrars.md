@@ -35,7 +35,6 @@ Let's break the snippet above down to understand its purpose more clearly:
 - We define our block registrar class and annotate it with ``@RegistrarEntry`` (more info on that [below]()).
 - We define 2 separate collections to store both our blocks and their respective block items. Note that the generic type here doesn't have to be a wildcard that extends the base classes, we're only doing this for convenience when defining our entries so that we can simply write something like ``Supplier<MyBlockType>`` instead of having to typecast every time we reference our block (assuming it isn't already the base ``net.minecraft.block.Block`` class).
 - We define our static ``Supplier<Block>`` entry using ``BlockPropertyWrapperTemplates`` (See the [Property Wrappers]() page for more info).
-- Below that, we define the actual shortcut utility methods responsible for registering our custom block using ``NexusServices.REGISTRAR.registerObject(...)``.
 - Finally, we define 2 getter methods that wrap our collection of registered blocks and block items in an ``ImmutableList`` so that other mods that interact with ours can have easy (read-only) access to our blocks and items directly instead of having to stream through the registrar to actually find them (assuming they want to iterate through all of our blocks/items instead of referencing any particular one of them).
 
 This process is generally identical for the majority of use-cases when it comes to standard registrars and their object types.
@@ -70,7 +69,6 @@ Let's break this one down as well:
 - We define our damage type registrar class and annotate it with ``@RegistrarEntry`` (more info on that [below]()).
 - We define our own collection of custom damage type resource keys for easy access later on if needed without needing to stream through using the ``REGISTRAR`` service once again.
 - We define our own damage type using ``DamageTypePropertyWrapperTemplates`` (See the [Property Wrappers]() page for more info).
-- We define our actual shortcut utility registration methods using ``NexusServices.REGISTRAR.registerDatapackObject(...)``.
 - Finally, we define an ``ImmutableList`` wrapping around our collection for a nice and clean read-only view of our custom damage types.
 
 Dynamic object registration is more or less similar across most cases, though different datapackable objects have their own nuances depending on what you're working with (e.g. ``DimensionType``, ``Biome``, and ``LevelStem`` each differ in the actual objects you're meant to return by consuming ``net.minecraft.data.worldgen.BootstapContext`` to register them accordingly). Nexus provides template examples through javadocs in the ``com.mememan.nexus.template.example`` package.
