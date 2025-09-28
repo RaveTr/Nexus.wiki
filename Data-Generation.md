@@ -113,4 +113,4 @@ As for the differences between both methods:
 
 </details>
 
-To summarize, Nexus API provides the convenience of automatically generating data interfacing with its robust [PropertyWrapper System](https://github.com/RaveTr/Nexus/wiki/property-wrappers) while giving you, the end-developer, the flexibility to tinker with how it behaves or implement your own custom providers as needed.
+To summarize, Nexus API provides the convenience of automatically generating data interfacing with its robust [PropertyWrapper](https://github.com/RaveTr/Nexus/wiki/property-wrappers) system while giving you, the end-developer, the flexibility to tinker with how it behaves or implement your own custom providers as needed.
