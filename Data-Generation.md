@@ -66,6 +66,8 @@ public static final BlockPropertyWrapper<Block> SOME_BLOCK_TEMPLATE = new BlockP
 public static final Supplier<Block> SOME_BLOCK = BlockPropertyWrapperTemplates.registerWithItemFromTemplate(new ResourceLocation("your_mod_id", "your_block_id"), () -> ..., SOME_BLOCK_TEMPLATE); // Problem: We didn't define a loot table for this block and its template doesn't specify a loot table mapping function, since we didn't use #registerWithItemAndChain(...) or similar
 ```
 
+(You could also enforce provider-wide validation through your ``ModDatagenConfig``, as mentioned above.)
+
 Since we didn't define a loot table mapping function anywhere for ``SOME_BLOCK``, we'll get a crash that looks like this:
 
 ```
@@ -73,6 +75,13 @@ java.lang.IllegalStateException: Missing loot table: your_mod_id:blocks/your_blo
 ```
 
 Which in-turn indicates that our provider validation is working as expected, and ensures that we don't forget to map loot tables to blocks inheriting from ``SOME_BLOCK_TEMPLATE``.
+
+If you want to disable specific native Nexus API data providers while keeping some others enabled, you can do so through your ``ModDatagenConfig``:
+
+```java
+// If you want to disable the StandardModelProvider, responsible for generating data for all ModelBasedPropertyWrapper types
+public static final ModDatagenConfig YOUR_MOD_CONFIG = new ModDatagenConfig("your_mod_id", true, Map.of(), Set.of(), Set.of(NexusProviderTypes.MODEL_PROVIDER));
+```
 
 </details>
 
