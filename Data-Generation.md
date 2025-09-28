@@ -83,6 +83,34 @@ If you want to disable specific native Nexus API data providers while keeping so
 public static final ModDatagenConfig YOUR_MOD_CONFIG = new ModDatagenConfig("your_mod_id", true, Map.of(), Set.of(), Set.of(NexusProviderTypes.MODEL_PROVIDER));
 ```
 
+Nexus will always output data corresponding to each mod under its namespace (e.g. ``data/your_mod_id``, ``assets/some_other_mod_that_uses_nexus_in_your_workspace``). It also behaves as expected on Forge when you specify multiple mod IDs to run ``GatherDataEvent`` for in your ``build.gradle`` file (e.g. ``your_mod_id/data/...``, ``some_other_mod_id/data``).
+
 </details>
 
-< W.I.P >
+<details open>
+<summary><h2>Registering your own Data Provider</h2></summary>
+
+As mentioned above, Nexus API provides a few methods to allow for the registration of your own data providers.
+
+There are 2 methods (excluding their overloads) that you can call to register your own providers to Nexus: [DataGenerator#registerDataProvider](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/platform/services/DataGenerator.java#L73) and [DataGenerator#registerModDataProvider](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/platform/services/DataGenerator.java#L86).
+
+```java
+@DatagenRegistrarEntry
+public class ExampleDatagenRegistrar {
+    public static final ModDatagenConfig EXAMPLE_MOD_CONFIG = NexusServices.DATA_GENERATOR.registerConfigForMod(ModDatagenConfig.defaultConfig("example_mod_id"));
+
+    // Doesn't have to be in a static constructor block, but you get the point
+    static {
+        NexusServices.DATA_GENERATOR.registerDataProvider("your_mod_id", (targetPackOutput, registryLookupProvider) -> new CustomBareDataProvider(targetPackOutput, registryLookupProvider, ...)); // You're responsible for the arguments passed in (duh), so you could probably do lambda method references, etc.
+        NexusServices.DATA_GENERATOR.registerModDataProvidedr("your_mod_id", (targetPackOutput, registryLookupProvider) -> new CustomModDataProvider(targetPackOutput, registryLookupProvider, ...));
+    }
+}
+```
+
+As for the differences between both methods:
+- ``#registerDataProvider(...)`` - Allows for an output of any type implementing Minecraft's ``DataProvider`` interface. Nexus won't interfere beyond queuing registered bare data providers to the respective loader's own data generation mechanism.
+- ``#registerModDataProvider(...)`` - Allows for an output of any type implementing Nexus API's ``ModDataProvider``. Note that you are still responsible for handling duplicate and nullity validation cases. Nexus handles the rest of the config evaluation as specified above.
+
+</details>
+
+To summarize, Nexus API provides the convenience of automatically generating data interfacing with its robust [PropertyWrapper System](https://github.com/RaveTr/Nexus/wiki/property-wrappers) while giving you, the end-developer, the flexibility to tinker with how it behaves or implement your own custom providers as needed.
