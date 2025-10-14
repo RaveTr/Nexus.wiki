@@ -71,8 +71,7 @@ Let's break this one down as well:
 - We define our own damage type using ``DamageTypePropertyWrapperTemplates`` (See the [Property Wrappers]() page for more info).
 - Finally, we define an ``ImmutableList`` wrapping around our collection for a nice and clean read-only view of our custom damage types.
 
-Dynamic object registration is more or less similar across most cases, though different datapackable objects have their own nuances depending on what you're working with (e.g. ``DimensionType``, ``Biome``, and ``LevelStem`` each differ in the actual objects you're meant to return by consuming ``net.minecraft.data.worldgen.BootstapContext`` to register them accordingly). Nexus provides template examples through javadocs in the ``com.mememan.nexus.template.example`` package.
-
+Dynamic object registration is more or less similar across most cases, though different datapackable objects have their own nuances depending on what you're working with (e.g. ``DimensionType``, ``Biome``, and ``LevelStem`` each differ in the actual objects you're meant to return by consuming ``net.minecraft.data.worldgen.BootstapContext`` to register them accordingly). After defining your dynamic object entries, simply run the data generation task on your loader of choice (see the [Data Generation](https://github.com/RaveTr/Nexus/wiki/Data-Generation) page for more info) and Nexus will automatically serialize and generate JSON files for them.
 </details>
 
 <W.I.P>
