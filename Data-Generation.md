@@ -15,7 +15,7 @@ This is the primary driver for working with Nexus datagen in the first place. Al
 ```java
 @DatagenRegistrarEntry // You can also initialize your class via other means if you want to. Just make sure it's initialized at the correct time to allow for provider registration to pass without any issues
 public class TestDatagenRegistrar {
-    // Default config, same as new ModDatagenConfig("example_mod", true, Map.of(), Set.of(), Set.of())
+    // Default config, same as 'new ModDatagenConfig("example_mod", true, Map.of(), Set.of(), Set.of())'
     public static final ModDatagenConfig EXAMPLE_MOD_CONFIG = NexusServices.DATA_GENERATOR.registerConfigForMod(ModDatagenConfig.defaultConfig("example_mod_id"));
 }
 ```
@@ -36,7 +36,7 @@ Nexus ignores generating data for mods without ``ModDatagenConfig`` objects mapp
 
 ### Standard Data Providers
 
-Nexus API natively supports auto datagen for all provider types listed in the [NexusProviderTypes](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/datagen/NexusProviderTypes.java) class (support for custom provider types can be added by implementing the [ProviderType](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/datagen/ProviderType.java) interface to your own enum/class/etc.). Each provider type has its own corresponding implementation (e.g. [StandardModelProvider](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/datagen/standard/resource_pack/StandardModelProvider.java) for ``NexusProviderTypes#MODEL_PROVIDER``). 
+Nexus API natively supports auto datagen for all provider types listed in the [NexusProviderTypes](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/datagen/NexusProviderTypes.java) class (support for custom provider types can be added by implementing the [ProviderType](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/datagen/ProviderType.java) interface in your own enum/class/etc.). Each provider type has its own corresponding implementation (e.g. [StandardModelProvider](https://github.com/RaveTr/Nexus/blob/1.20.1-multiloader/common/src/main/java/com/mememan/nexus/datagen/standard/resource_pack/StandardModelProvider.java) for ``NexusProviderTypes#MODEL_PROVIDER``). 
 
 The way these providers work is that they gather a list of ``DataGenPropertyWrapper`` instances (see the [Property Wrappers](https://github.com/RaveTr/Nexus/wiki/property-wrappers) page for more info) and process them based on both individual configuration and provider configuration, where individual configuration always takes priority. For example, if some instance of ``DataGenPropertyWrapper`` had ``excludeFromNativeDataGen`` set to ``true``, it would be filtered out and thus not accounted for, even if ``validateAllEntries`` is set to ``true`` for any given provider.
 
