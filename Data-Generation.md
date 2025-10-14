@@ -83,7 +83,7 @@ If you want to disable specific native Nexus API data providers while keeping so
 public static final ModDatagenConfig YOUR_MOD_CONFIG = new ModDatagenConfig("your_mod_id", true, Map.of(), Set.of(), Set.of(NexusProviderTypes.MODEL_PROVIDER));
 ```
 
-Nexus will always output data corresponding to each mod under its namespace (e.g. ``data/your_mod_id``, ``assets/some_other_mod_that_uses_nexus_in_your_workspace``). It also behaves as expected on Forge when you specify multiple mod IDs to run ``GatherDataEvent`` for in your ``build.gradle`` file (e.g. ``your_mod_id/data/...``, ``some_other_mod_id/data``).
+Nexus will always output data corresponding to each mod under its namespace (e.g. ``data/your_mod_id``, ``assets/some_other_mod_that_uses_nexus_in_your_workspace``). It also behaves as expected on Forge when you specify multiple mod IDs to run ``GatherDataEvent`` for in your ``build.gradle`` file (e.g. ``your_mod_id/data/...``, ``some_other_mod_id/data/...``).
 
 </details>
 
