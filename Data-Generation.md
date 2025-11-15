@@ -63,7 +63,7 @@ public static final BlockPropertyWrapper<Block> SOME_BLOCK_TEMPLATE = new BlockP
 
 // Wherever you store your actual blocks (doesn't have to look like this verbatim, this is just an example)
 
-public static final Supplier<Block> SOME_BLOCK = BlockPropertyWrapperTemplates.registerWithItemFromTemplate(new ResourceLocation("your_mod_id", "your_block_id"), () -> ..., SOME_BLOCK_TEMPLATE); // Problem: We didn't define a loot table for this block and its template doesn't specify a loot table mapping function, since we didn't use #registerWithItemAndChain(...) or similar
+public static final Supplier<Block> SOME_BLOCK = BlockPropertyWrapperTemplates.registerBlockWithItemFromTemplate(new ResourceLocation("your_mod_id", "your_block_id"), () -> ..., SOME_BLOCK_TEMPLATE); // Problem: We didn't define a loot table for this block and its template doesn't specify a loot table mapping function, since we didn't use #registerWithItemAndChain(...) or similar
 ```
 
 (You could also enforce provider-wide validation through your ``ModDatagenConfig``, as mentioned above.)
