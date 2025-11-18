@@ -6,6 +6,7 @@
 - [Networking](https://github.com/RaveTr/Nexus/wiki/networking)
 - [Data Generation](https://github.com/RaveTr/Nexus/wiki/Data-Generation)
 - [Property Wrappers](https://github.com/RaveTr/Nexus/wiki/property-wrappers)
+- [Events](https://github.com/RaveTr/Nexus/wiki/events)
 
 # Advanced
 - [Nexus Internals](https://github.com/RaveTr/Nexus/wiki/nexus-internals)
